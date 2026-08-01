@@ -25,6 +25,7 @@ const HighlightsPanel = forwardRef(({ bookId, onJump }, ref) => {
 
   return (
     <div className="highlights-panel">
+       <h3 className="reader-side-panel__title">التظليلات 🖍️</h3>
       {highlights.map((h) => (
         <div key={h._id} className="highlights-panel__item" style={{ borderInlineStartColor: h.color }}>
           <button className="highlights-panel__page" onClick={() => onJump(h.page)}>

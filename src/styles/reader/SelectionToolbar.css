@@ -1,0 +1,31 @@
+.selection-toolbar {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  z-index: 30;
+  animation: selection-toolbar-in 0.15s ease;
+}
+
+@keyframes selection-toolbar-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.selection-toolbar__swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.selection-toolbar__swatch:hover {
+  transform: scale(1.15);
+  border-color: var(--color-text);
+}

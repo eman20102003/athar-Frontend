@@ -30,6 +30,15 @@ const BookFormModal = ({ book, categories, onClose, onSaved }) => {
       toast.error("يجب رفع صورة الغلاف وملف PDF عند إضافة كتاب جديد");
       return;
     }
+      const MAX_SIZE = 10 * 1024 * 1024;
+  if (pdf && pdf.size > MAX_SIZE) {
+    toast.error(`حجم ملف PDF كبير جدًا (${(pdf.size / 1024 / 1024).toFixed(1)} ميجا). الحد الأقصى 10 ميجا، اضغط الملف أولاً`);
+    return;
+  }
+  if (cover && cover.size > MAX_SIZE) {
+    toast.error("حجم صورة الغلاف كبير جدًا، الحد الأقصى 10 ميجا");
+    return;
+  }
 
     setSaving(true);
 

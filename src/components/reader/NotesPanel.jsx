@@ -41,6 +41,7 @@ const NotesPanel = ({ bookId, currentPage }) => {
         <EmptyState title="لا توجد ملاحظات" message="سجّل أفكارك أثناء القراءة" />
       ) : (
         <div className="notes-panel__list">
+           <h3 className="reader-side-panel__title">ملاحظاتك</h3>
           {notes.map((n) => (
             <div key={n._id} className="notes-panel__item">
               <span className="notes-panel__page">صفحة {n.page}</span>

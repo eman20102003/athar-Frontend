@@ -2,11 +2,18 @@ import { createContext, useContext, useState } from "react";
 import { loginUser, registerUser } from "../api/authApi";
 
 const AuthContext = createContext();
+const getStoredUser = () => {
+  try {
+    const stored = localStorage.getItem("user");
+    return stored ? JSON.parse(stored) : null;
+  } catch {
+    localStorage.removeItem("user"); // امسح القيمة الفاسدة
+    return null;
+  }
+};
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(
-    JSON.parse(localStorage.getItem("user")) || null
-  );
+  const [user, setUser] = useState(getStoredUser());
 
   const login = async (email, password) => {
     const { data } = await loginUser({ email, password });

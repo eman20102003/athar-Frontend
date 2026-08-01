@@ -21,6 +21,7 @@ const BookmarksPanel = ({ bookId, onJump }) => {
 
   return (
     <div className="bookmarks-panel">
+       <h3 className="reader-side-panel__title">🔖 إشاراتك المرجعية</h3>
       {bookmarks.map((b) => (
         <div key={b._id} className="bookmarks-panel__item">
           <button className="bookmarks-panel__page" onClick={() => onJump(b.page)}>صفحة {b.page}</button>

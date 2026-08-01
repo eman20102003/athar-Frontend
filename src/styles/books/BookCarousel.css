@@ -1,0 +1,46 @@
+.book-carousel {
+  position: relative;
+}
+
+.book-carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.book-carousel__arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.book-carousel__arrow:hover {
+  background: var(--gradient-accent);
+  color: var(--color-surface);
+  transform: scale(1.05);
+}
+
+.book-carousel__track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+}
+
+.book-carousel__item {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+}
+
+.book-carousel__track::-webkit-scrollbar {
+  height: 6px;
+}

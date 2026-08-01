@@ -24,24 +24,38 @@ const BookDetails = () => {
 
   useEffect(() => {
     if (!user) return;
-    getFavorites().then(({ data }) => {
-      const found = data.favorites.some((f) => f.book._id === id);
-      setIsFavorite(found);
-    });
-    getPurchasedBooks().then(({ data }) => {
-      const owned = data.books.some((b) => b._id === id);
-      setIsOwned(owned);
-    });
+
+    getFavorites()
+      .then(({ data }) => {
+        const found = data.favorites.some((f) => f.book._id === id);
+        setIsFavorite(found);
+      })
+      .catch(() => {
+        
+      });
+
+    getPurchasedBooks()
+      .then(({ data }) => {
+        const owned = data.books.some((b) => b._id === id);
+        setIsOwned(owned);
+      })
+      .catch(() => {
+        
+      });
   }, [id, user]);
 
   if (isLoading || !book) return <Loader />;
   const canDownload = book.isFree || isOwned;
 
   const handleFavorite = async () => {
-    const { data } = await toggleFavorite(id);
-    setIsFavorite(data.isFavorite);
+    try {
+      const { data } = await toggleFavorite(id);
+      setIsFavorite(data.isFavorite);
+    } catch (err) {
+      toast.error("تعذّر تحديث المفضلة، حاول مرة أخرى");
+    }
   };
-  const handleDownload = async () => {
+   const handleDownload = async () => {
     try {
       const res = await getBookFile(id, "download");
       const url = URL.createObjectURL(res.data);
@@ -53,6 +67,8 @@ const BookDetails = () => {
     } catch (err) {
       if (err.response?.status === 403) {
         toast.error("يجب شراء الكتاب أولاً للتحميل");
+      } else {
+        toast.error("تعذّر تحميل الملف، حاولي مرة أخرى");
       }
     }
   };
