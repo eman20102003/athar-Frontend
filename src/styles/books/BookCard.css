@@ -9,6 +9,8 @@
   text-decoration: none;
   color: var(--color-text);
   transition: var(--transition-theme), transform 0.25s ease, box-shadow 0.25s ease;
+  width: 100%;
+  min-width: 0;  
 }
 
 .book-card:hover {

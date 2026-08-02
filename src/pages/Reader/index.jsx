@@ -60,11 +60,11 @@ const Reader = () => {
     debouncedUpdateProgress(pageNumber);
   }, [pageNumber]);
 
-  const handleMouseUp = () => {
+const processSelection = () => {
   const selection = window.getSelection();
 
   if (!selection || selection.isCollapsed || !pageContainerRef.current) {
-    setSelectionInfo(null); 
+    setSelectionInfo(null);
     return;
   }
 
@@ -91,7 +91,6 @@ const Reader = () => {
 
   const lastRect = clientRects[clientRects.length - 1];
 
-
   setSelectionInfo((prev) => {
     if (prev && prev.text === selectedText) return prev;
     return {
@@ -103,6 +102,14 @@ const Reader = () => {
       },
     };
   });
+};
+
+const handleMouseUp = () => {
+  processSelection();
+};
+
+const handleTouchEnd = () => {
+  setTimeout(processSelection, 150);
 };
 
   const handlePickColor = async (color) => {
@@ -137,7 +144,7 @@ const Reader = () => {
 
       <div className="reader__body">
         <div className="reader__viewer-wrap">
-          <div className="reader__viewer" onMouseUp={handleMouseUp}>
+         <div className="reader__viewer" onMouseUp={handleMouseUp} onTouchEnd={handleTouchEnd}>
             <div className="reader__page-container" ref={pageContainerRef}>
               <Document file={pdfUrl} onLoadSuccess={({ numPages }) => setNumPages(numPages)}>
                 <Page pageNumber={pageNumber} width={620} />

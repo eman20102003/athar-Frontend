@@ -9,7 +9,7 @@
 .reader__body {
   display: flex;
   flex: 1;
-  min-height: 0; /* أساسي عشان overflow يشتغل صح جوا flex */
+  min-height: 0;
 }
 
 .reader__viewer-wrap {
@@ -27,16 +27,29 @@
   align-items: flex-start;
   padding: var(--space-5);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y; 
   min-height: 0;
 }
 
 .reader__page-container {
   position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: 0 12px 40px var(--color-shadow);
-  background-color: var(--color-surface);
-  height: fit-content;
+}
+
+
+@media (hover: none) and (pointer: coarse) {
+ 
+  .reader__page-container {
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+ 
+  .reader__page-container .react-pdf__Page__textContent span {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
 
 .reader__side {
@@ -56,6 +69,10 @@
   }
   .reader__body {
     flex-direction: column;
+  }
+  .reader__viewer {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
   }
   .reader__side {
     width: 100%;

@@ -8,6 +8,7 @@
   text-decoration: none;
   color: var(--color-text);
   min-width: 220px;
+  max-width: 220px;
   transition: border-color 0.2s ease;
 }
 
@@ -24,6 +25,7 @@
 
 .continue-card__info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -35,6 +37,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+   min-width: 0; 
 }
 
 .continue-card__bar {
